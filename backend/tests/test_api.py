@@ -45,3 +45,12 @@ def test_returns_positioned_lines(client, good_pdf):
     assert lines[0]["text"] == "Jane Doe"
     assert lines[0]["page"] == 1
     assert all(a["top"] < b["top"] for a, b in zip(lines, lines[1:], strict=False))
+
+
+def test_returns_text_grouped_by_section(client, good_pdf):
+    res = client.post("/api/analyze", files={"file": ("cv.pdf", good_pdf, "application/pdf")})
+    blocks = res.json()["section_blocks"]
+    names = [b["name"] for b in blocks]
+    assert names[0] == "contact"
+    assert blocks[0]["lines"][0] == "Jane Doe"
+    assert {"experience", "education", "skills"} <= set(names)

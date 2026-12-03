@@ -198,6 +198,7 @@ def no_email(ctx: CheckContext) -> CheckResult:
         return None
     return Issue(
         id="no-email",
+        section="contact",
         severity=Severity.critical,
         title="No email address found",
         detail="Recruiters can't reach you. Put your email in the body text, "
@@ -224,6 +225,7 @@ def contact_only_in_header(ctx: CheckContext) -> CheckResult:
         return None
     return Issue(
         id="contact-in-header",
+        section="contact",
         severity=Severity.warning,
         title="Contact info only in the header or footer",
         detail=f"Your {', '.join(hidden)} only appear(s) in the page header/footer area. "
@@ -240,6 +242,7 @@ def bullets_without_metrics(ctx: CheckContext) -> CheckResult:
         return None
     return Issue(
         id="few-metrics",
+        section="experience",
         severity=Severity.info,
         title="Few measurable results",
         detail=f"{len(vague)} of {len(bullets)} bullet points have no numbers. Quantify impact "
@@ -257,6 +260,7 @@ def weak_bullets(ctx: CheckContext) -> CheckResult:
         issues.append(
             Issue(
                 id="weak-openers",
+                section="experience",
                 severity=Severity.info,
                 title=f"{weak} bullet(s) start with a weak phrase",
                 detail="Phrases like 'responsible for' or 'helped with' describe duties, not "
@@ -267,6 +271,7 @@ def weak_bullets(ctx: CheckContext) -> CheckResult:
         issues.append(
             Issue(
                 id="long-bullets",
+                section="experience",
                 severity=Severity.info,
                 title=f"{long} bullet(s) run past two lines",
                 detail="Recruiters skim. Keep each bullet to one idea and under ~2 lines.",
@@ -281,6 +286,7 @@ def no_phone(ctx: CheckContext) -> CheckResult:
         return None
     return Issue(
         id="no-phone",
+        section="contact",
         severity=Severity.info,
         title="No phone number found",
         detail="Most applications expect a phone number in the resume body.",

@@ -7,7 +7,7 @@ from .checks import run_checks, score
 from .keywords import match_keywords
 from .models import AnalysisResult, TextLine
 from .parsers import UnsupportedFormat, parse_document
-from .sections import detect_contact, detect_sections
+from .sections import detect_contact, detect_sections, section_blocks
 
 MAX_BYTES = 5 * 1024 * 1024
 
@@ -50,6 +50,7 @@ async def analyze(
         word_count=len(parsed.text.split()),
         contact=contact,
         sections=sections,
+        section_blocks=section_blocks(parsed.body_text or parsed.text),
         fonts=font_families(parsed.fonts),
         issues=issues,
         bullets=analyze_bullets(parsed.body_text or parsed.text),

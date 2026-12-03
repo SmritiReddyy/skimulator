@@ -28,3 +28,14 @@ def test_long_resume_is_flagged():
 def test_score_never_goes_negative():
     critical = Issue(id="x", severity=Severity.critical, title="", detail="")
     assert score([critical] * 5) == 0
+
+
+def test_section_blocks_keep_reading_order():
+    from app.sections import section_blocks
+
+    blocks = section_blocks("Jane Doe\njane@x.com\n\nSkills\nPython\nExperience:\nBuilt things")
+    assert [(b.name, b.lines) for b in blocks] == [
+        ("contact", ["Jane Doe", "jane@x.com"]),
+        ("skills", ["Python"]),
+        ("experience", ["Built things"]),
+    ]

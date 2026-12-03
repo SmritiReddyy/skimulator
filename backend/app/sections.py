@@ -2,7 +2,7 @@
 
 import re
 
-from .models import Contact
+from .models import Contact, SectionBlock
 
 SECTION_ALIASES: dict[str, tuple[str, ...]] = {
     "summary": ("summary", "profile", "objective", "about me", "professional summary"),
@@ -58,6 +58,23 @@ def split_sections(text: str) -> dict[str, list[str]]:
         elif current and raw.strip():
             out[current].append(raw.strip())
     return out
+
+
+def section_blocks(text: str) -> list[SectionBlock]:
+    """Text grouped by section in reading order. Lines above the first heading are 'contact'."""
+    blocks: list[SectionBlock] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        name = heading_name(line)
+        if name:
+            blocks.append(SectionBlock(name=name, lines=[]))
+        elif blocks:
+            blocks[-1].lines.append(line)
+        else:
+            blocks.append(SectionBlock(name="contact", lines=[line]))
+    return blocks
 
 
 def detect_contact(text: str) -> Contact:

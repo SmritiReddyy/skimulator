@@ -14,6 +14,7 @@ class Issue(BaseModel):
     severity: Severity
     title: str
     detail: str
+    section: str | None = None  # the resume section this issue points at, if any
 
 
 class Contact(BaseModel):
@@ -43,12 +44,18 @@ class BulletFeedback(BaseModel):
     problems: list[str] = []
 
 
+class SectionBlock(BaseModel):
+    name: str
+    lines: list[str]
+
+
 class AnalysisResult(BaseModel):
     score: int  # 0-100
     page_count: int
     word_count: int
     contact: Contact
     sections: list[str]
+    section_blocks: list[SectionBlock] = []
     fonts: list[str] = []
     issues: list[Issue]
     keywords: KeywordMatch | None = None
