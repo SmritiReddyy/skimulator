@@ -9,9 +9,9 @@ import SectionView from "./components/SectionView";
 import UploadForm from "./components/UploadForm";
 import type { AnalysisResult } from "./types";
 
-function Card({ title, children }: { title: string; children: ReactNode }) {
+function Card({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section id={id} className="scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <h3 className="mb-4 text-lg font-semibold">{title}</h3>
       {children}
     </section>
@@ -23,6 +23,11 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [section, setSection] = useState("contact");
+
+  function jumpToSection(name: string) {
+    setSection(name);
+    document.getElementById("sections")?.scrollIntoView({ behavior: "smooth" });
+  }
 
   async function handleSubmit(file: File, jd: string) {
     setLoading(true);
@@ -80,7 +85,11 @@ export default function App() {
               </section>
 
               <Card title="Issues">
-                <IssueList issues={result.issues} />
+                <IssueList
+                  issues={result.issues}
+                  sections={result.section_blocks.map((b) => b.name)}
+                  onJump={jumpToSection}
+                />
               </Card>
 
               {result.keywords && (
@@ -95,7 +104,7 @@ export default function App() {
                 </Card>
               )}
 
-              <Card title="Sections">
+              <Card title="Sections" id="sections">
                 <SectionView blocks={result.section_blocks} active={section} onSelect={setSection} />
               </Card>
 

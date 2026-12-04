@@ -8,7 +8,14 @@ const STYLES: Record<Severity, { badge: string; label: string }> = {
 
 const ORDER: Severity[] = ["critical", "warning", "info"];
 
-export default function IssueList({ issues }: { issues: Issue[] }) {
+interface Props {
+  issues: Issue[];
+  /** Sections that exist in the resume; issues pointing elsewhere get no link. */
+  sections?: string[];
+  onJump?: (section: string) => void;
+}
+
+export default function IssueList({ issues, sections = [], onJump }: Props) {
   if (issues.length === 0) {
     return (
       <p className="rounded-xl bg-emerald-50 p-4 text-emerald-700">
@@ -32,6 +39,15 @@ export default function IssueList({ issues }: { issues: Issue[] }) {
             <h4 className="font-semibold">{issue.title}</h4>
           </div>
           <p className="mt-1.5 text-sm text-slate-600">{issue.detail}</p>
+          {onJump && issue.section && sections.includes(issue.section) && (
+            <button
+              type="button"
+              onClick={() => onJump(issue.section!)}
+              className="mt-2 text-sm font-medium text-accent hover:underline"
+            >
+              View {issue.section} section →
+            </button>
+          )}
         </li>
       ))}
     </ul>
