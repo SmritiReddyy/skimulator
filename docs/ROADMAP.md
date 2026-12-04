@@ -67,7 +67,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `feat(backend)`: return text grouped by detected section
 - [x] `feat(frontend)`: tabbed or accordion view of each section
 - [x] `feat(frontend)`: jump from an issue to its section
-- [ ] `refactor(frontend)`: split `App.tsx` into a results layout and hooks
+- [x] `refactor(frontend)`: split `App.tsx` into a results layout and hooks
 
 ### Day 9: Fri Dec 4, PDF preview
 - [ ] `feat(frontend)`: render the uploaded PDF with pdf.js
