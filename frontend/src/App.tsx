@@ -3,7 +3,7 @@ import UploadForm from "./components/UploadForm";
 import { useAnalysis } from "./hooks/useAnalysis";
 
 export default function App() {
-  const { result, error, loading, analyze } = useAnalysis();
+  const { result, file, error, loading, analyze } = useAnalysis();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -26,7 +26,7 @@ export default function App() {
         <main className="space-y-6">
           {result ? (
             // Keyed by result so the section tab resets for each new upload.
-            <Results key={result.extracted_text} result={result} />
+            <Results key={result.extracted_text} result={result} file={file} />
           ) : (
             <div className="flex h-full min-h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 text-slate-400">
               Results will appear here

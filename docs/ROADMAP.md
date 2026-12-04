@@ -70,7 +70,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `refactor(frontend)`: split `App.tsx` into a results layout and hooks
 
 ### Day 9: Fri Dec 4, PDF preview
-- [ ] `feat(frontend)`: render the uploaded PDF with pdf.js
+- [x] `feat(frontend)`: render the uploaded PDF with pdf.js
 - [ ] `feat(frontend)`: side-by-side preview and extracted text with synced scrolling
 - [ ] `feat(frontend)`: mobile layout that stacks the panels
 - [ ] `fix(frontend)`: handle loading/error states for the preview
