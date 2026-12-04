@@ -65,7 +65,7 @@ Status: `[ ]` todo · `[x]` done
 
 ### Day 8: Thu Dec 3, section-by-section view
 - [x] `feat(backend)`: return text grouped by detected section
-- [ ] `feat(frontend)`: tabbed or accordion view of each section
+- [x] `feat(frontend)`: tabbed or accordion view of each section
 - [ ] `feat(frontend)`: jump from an issue to its section
 - [ ] `refactor(frontend)`: split `App.tsx` into a results layout and hooks
 

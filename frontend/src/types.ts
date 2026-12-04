@@ -5,6 +5,12 @@ export interface Issue {
   severity: Severity;
   title: string;
   detail: string;
+  section: string | null;
+}
+
+export interface SectionBlock {
+  name: string;
+  lines: string[];
 }
 
 export interface KeywordMatch {
@@ -25,6 +31,7 @@ export interface AnalysisResult {
   word_count: number;
   contact: { email: string | null; phone: string | null; linkedin: string | null };
   sections: string[];
+  section_blocks: SectionBlock[];
   fonts: string[];
   issues: Issue[];
   keywords: KeywordMatch | null;

@@ -5,6 +5,7 @@ import ExtractedText from "./components/ExtractedText";
 import IssueList from "./components/IssueList";
 import KeywordPanel from "./components/KeywordPanel";
 import ScoreRing from "./components/ScoreRing";
+import SectionView from "./components/SectionView";
 import UploadForm from "./components/UploadForm";
 import type { AnalysisResult } from "./types";
 
@@ -21,12 +22,14 @@ export default function App() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [section, setSection] = useState("contact");
 
   async function handleSubmit(file: File, jd: string) {
     setLoading(true);
     setError(null);
     try {
       setResult(await analyzeResume(file, jd));
+      setSection("contact");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -91,6 +94,10 @@ export default function App() {
                   <BulletFeedback bullets={result.bullets} />
                 </Card>
               )}
+
+              <Card title="Sections">
+                <SectionView blocks={result.section_blocks} active={section} onSelect={setSection} />
+              </Card>
 
               <Card title="What the ATS sees">
                 <ExtractedText lines={result.lines} fallback={result.extracted_text} />
