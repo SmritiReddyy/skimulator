@@ -1,4 +1,3 @@
-import { lazy, Suspense } from "react";
 import { useSectionJump } from "../hooks/useSectionJump";
 import type { AnalysisResult } from "../types";
 import BulletFeedback from "./BulletFeedback";
@@ -7,10 +6,8 @@ import ExtractedText from "./ExtractedText";
 import IssueList from "./IssueList";
 import KeywordPanel from "./KeywordPanel";
 import SectionView from "./SectionView";
+import SideBySide from "./SideBySide";
 import Summary from "./Summary";
-
-// pdf.js is large, so it only loads once there is a PDF to show.
-const PdfPreview = lazy(() => import("./PdfPreview"));
 
 const isPdf = (f: File) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
 
@@ -50,18 +47,12 @@ export default function Results({ result, file }: Props) {
         <SectionView blocks={result.section_blocks} active={section} onSelect={setSection} />
       </Card>
 
-      {file && isPdf(file) && (
-        <Card title="Your file">
-          <div className="max-h-[32rem] overflow-auto">
-            <Suspense fallback={null}>
-              <PdfPreview file={file} />
-            </Suspense>
-          </div>
-        </Card>
-      )}
-
       <Card title="What the ATS sees">
-        <ExtractedText lines={result.lines} fallback={result.extracted_text} />
+        {file && isPdf(file) ? (
+          <SideBySide file={file} result={result} />
+        ) : (
+          <ExtractedText lines={result.lines} fallback={result.extracted_text} />
+        )}
       </Card>
     </>
   );

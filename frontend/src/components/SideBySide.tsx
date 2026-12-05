@@ -1,0 +1,52 @@
+import { lazy, Suspense, useRef, type UIEvent } from "react";
+import type { AnalysisResult } from "../types";
+import ExtractedText from "./ExtractedText";
+
+// pdf.js is large, so it only loads once there is a PDF to show.
+const PdfPreview = lazy(() => import("./PdfPreview"));
+
+interface Props {
+  file: File;
+  result: AnalysisResult;
+}
+
+/** The original PDF next to the text an ATS extracts, scrolling together. */
+export default function SideBySide({ file, result }: Props) {
+  const left = useRef<HTMLDivElement>(null);
+  const right = useRef<HTMLDivElement>(null);
+  const syncing = useRef(false);
+
+  // Scroll the other pane to the same relative position. The flag stops the echo event
+  // from the programmatic scroll bouncing back.
+  function sync(e: UIEvent<HTMLDivElement>) {
+    if (syncing.current) {
+      syncing.current = false;
+      return;
+    }
+    const from = e.currentTarget;
+    const to = from === left.current ? right.current : left.current;
+    if (!to) return;
+    const ratio = from.scrollTop / Math.max(1, from.scrollHeight - from.clientHeight);
+    syncing.current = true;
+    to.scrollTop = ratio * (to.scrollHeight - to.clientHeight);
+  }
+
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <div>
+        <h4 className="mb-2 text-sm font-semibold text-slate-500">Your file</h4>
+        <div ref={left} onScroll={sync} className="h-[32rem] overflow-auto rounded-xl bg-slate-100 p-3">
+          <Suspense fallback={null}>
+            <PdfPreview file={file} />
+          </Suspense>
+        </div>
+      </div>
+      <div>
+        <h4 className="mb-2 text-sm font-semibold text-slate-500">What the ATS reads</h4>
+        <div ref={right} onScroll={sync} className="h-[32rem] overflow-auto">
+          <ExtractedText lines={result.lines} fallback={result.extracted_text} boxClassName="min-h-full" />
+        </div>
+      </div>
+    </div>
+  );
+}

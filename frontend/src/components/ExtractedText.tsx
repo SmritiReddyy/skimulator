@@ -3,9 +3,11 @@ import type { TextLine } from "../types";
 interface Props {
   lines: TextLine[];
   fallback: string;
+  /** Classes for the scrolling text box; the side-by-side view supplies its own scroller. */
+  boxClassName?: string;
 }
 
-export default function ExtractedText({ lines, fallback }: Props) {
+export default function ExtractedText({ lines, fallback, boxClassName = "max-h-96 overflow-auto" }: Props) {
   if (lines.length === 0) {
     return (
       <pre className="max-h-96 overflow-auto rounded-xl bg-slate-50 p-4 font-mono text-xs whitespace-pre-wrap text-slate-700">
@@ -25,7 +27,9 @@ export default function ExtractedText({ lines, fallback }: Props) {
           parser reading left to right sees them.
         </p>
       )}
-      <div className="max-h-96 overflow-auto rounded-xl bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-700">
+      <div
+        className={`${boxClassName} rounded-xl bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-700`}
+      >
         {lines.map((line, i) => (
           <div key={i}>
             {i > 0 && line.page !== lines[i - 1].page && (
