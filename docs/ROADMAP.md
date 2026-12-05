@@ -79,7 +79,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `test(frontend)`: set up Vitest + React Testing Library
 - [x] `test(frontend)`: UploadForm tests (drop, browse, disabled states)
 - [x] `test(frontend)`: results component tests (ScoreRing, IssueList, KeywordPanel)
-- [ ] `ci`: run frontend tests in the workflow
+- [x] `ci`: run frontend tests in the workflow
 
 ### Day 11: Sun Dec 6, Docker
 - [ ] `build`: backend Dockerfile

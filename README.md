@@ -26,7 +26,7 @@ Most companies run resumes through an ATS (Workday, Greenhouse, Lever, iCIMS) be
 | -------- | ---------------------------------------------- |
 | Backend  | Python 3.11+, FastAPI, pdfplumber, python-docx, Pydantic |
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS v4    |
-| Testing  | pytest (with generated PDF and DOCX fixtures)  |
+| Testing  | pytest (generated PDF and DOCX fixtures), Vitest + React Testing Library |
 
 ## Running locally
 
@@ -49,7 +49,8 @@ npm run dev
 | ----------------- | -------------------------------- | ----------------------- |
 | Lint              | `ruff check .`                   | `npm run lint`          |
 | Format            | `ruff format .`                  | `npm run format`        |
-| Test / typecheck  | `pytest`                         | `npm run build`         |
+| Test              | `pytest`                         | `npm test`              |
+| Typecheck + build |                                  | `npm run build`         |
 
 CI runs all of these on every push and pull request.
 
