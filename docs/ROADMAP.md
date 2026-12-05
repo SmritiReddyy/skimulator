@@ -76,7 +76,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `fix(frontend)`: handle loading/error states for the preview
 
 ### Day 10: Sat Dec 5, frontend tests
-- [ ] `test(frontend)`: set up Vitest + React Testing Library
+- [x] `test(frontend)`: set up Vitest + React Testing Library
 - [ ] `test(frontend)`: UploadForm tests (drop, browse, disabled states)
 - [ ] `test(frontend)`: results component tests (ScoreRing, IssueList, KeywordPanel)
 - [ ] `ci`: run frontend tests in the workflow
