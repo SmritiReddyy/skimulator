@@ -40,7 +40,7 @@ export default function SideBySide({ file, result }: Props) {
           onScroll={sync}
           className="h-72 overflow-auto rounded-xl bg-slate-100 p-3 md:h-[32rem]"
         >
-          <Suspense fallback={null}>
+          <Suspense fallback={<p className="p-4 text-sm text-slate-500">Loading preview...</p>}>
             <PdfPreview file={file} />
           </Suspense>
         </div>
