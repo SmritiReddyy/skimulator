@@ -72,7 +72,7 @@ Status: `[ ]` todo · `[x]` done
 ### Day 9: Fri Dec 4, PDF preview
 - [x] `feat(frontend)`: render the uploaded PDF with pdf.js
 - [x] `feat(frontend)`: side-by-side preview and extracted text with synced scrolling
-- [ ] `feat(frontend)`: mobile layout that stacks the panels
+- [x] `feat(frontend)`: mobile layout that stacks the panels
 - [ ] `fix(frontend)`: handle loading/error states for the preview
 
 ### Day 10: Sat Dec 5, frontend tests

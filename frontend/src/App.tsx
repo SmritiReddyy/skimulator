@@ -6,8 +6,8 @@ export default function App() {
   const { result, file, error, loading, analyze } = useAnalysis();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <header className="mb-10">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
+      <header className="mb-6 sm:mb-10">
         <h1 className="text-3xl font-bold tracking-tight">
           Skim<span className="text-accent">ulator</span>
         </h1>
@@ -23,7 +23,7 @@ export default function App() {
           {error && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
         </aside>
 
-        <main className="space-y-6">
+        <main className="min-w-0 space-y-6">
           {result ? (
             // Keyed by result so the section tab resets for each new upload.
             <Results key={result.extracted_text} result={result} file={file} />
