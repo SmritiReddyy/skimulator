@@ -85,7 +85,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `build`: backend Dockerfile
 - [x] `build`: frontend Dockerfile (multi-stage, nginx)
 - [x] `build`: `docker-compose.yml` for one-command setup
-- [ ] `docs`: Docker instructions in the README
+- [x] `docs`: Docker instructions in the README
 
 ### Day 12: Mon Dec 7, deploy
 - [ ] `feat(backend)`: config via env vars (CORS origins, max upload size)

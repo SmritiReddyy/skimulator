@@ -28,7 +28,20 @@ Most companies run resumes through an ATS (Workday, Greenhouse, Lever, iCIMS) be
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS v4    |
 | Testing  | pytest (generated PDF and DOCX fixtures), Vitest + React Testing Library |
 
-## Running locally
+## Quick start with Docker
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8080. nginx serves the frontend and forwards `/api` to the backend container, so nothing else needs installing. Stop it with `docker compose down`.
+
+| Service    | Image                      | Port                            |
+| ---------- | -------------------------- | ------------------------------- |
+| `frontend` | nginx serving the Vite build | 8080 (host) → 80              |
+| `backend`  | Python 3.12 + uvicorn      | 8000 (internal only)            |
+
+## Running locally without Docker
 
 ```bash
 # Backend (http://localhost:8000)
@@ -52,7 +65,7 @@ npm run dev
 | Test              | `pytest`                         | `npm test`              |
 | Typecheck + build |                                  | `npm run build`         |
 
-CI runs all of these on every push and pull request.
+CI runs all of these on every push and pull request, then builds both Docker images and smoke-tests the running stack.
 
 ## API
 
