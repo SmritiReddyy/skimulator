@@ -82,7 +82,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `ci`: run frontend tests in the workflow
 
 ### Day 11: Sun Dec 6, Docker
-- [ ] `build`: backend Dockerfile
+- [x] `build`: backend Dockerfile
 - [ ] `build`: frontend Dockerfile (multi-stage, nginx)
 - [ ] `build`: `docker-compose.yml` for one-command setup
 - [ ] `docs`: Docker instructions in the README
