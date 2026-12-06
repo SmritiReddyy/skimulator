@@ -42,3 +42,14 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+
+  docker:
+    name: Docker (build + smoke test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait
+      - run: curl --fail --silent http://localhost:8080/api/health
+      - run: curl --fail --silent http://localhost:8080/ | grep -q Skimulator
+      - if: failure()
+        run: docker compose logs

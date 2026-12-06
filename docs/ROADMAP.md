@@ -84,7 +84,7 @@ Status: `[ ]` todo · `[x]` done
 ### Day 11: Sun Dec 6, Docker
 - [x] `build`: backend Dockerfile
 - [x] `build`: frontend Dockerfile (multi-stage, nginx)
-- [ ] `build`: `docker-compose.yml` for one-command setup
+- [x] `build`: `docker-compose.yml` for one-command setup
 - [ ] `docs`: Docker instructions in the README
 
 ### Day 12: Mon Dec 7, deploy
