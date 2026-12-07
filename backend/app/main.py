@@ -4,17 +4,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from .bullets import analyze_bullets
 from .characters import font_families
 from .checks import run_checks, score
+from .config import settings
 from .keywords import match_keywords
 from .models import AnalysisResult, TextLine
 from .parsers import UnsupportedFormat, parse_document
 from .sections import detect_contact, detect_sections, section_blocks
 
-MAX_BYTES = 5 * 1024 * 1024
-
 app = FastAPI(title="Skimulator", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=settings.cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -31,8 +30,8 @@ async def analyze(
     job_description: str = Form(""),
 ) -> AnalysisResult:
     data = await file.read()
-    if len(data) > MAX_BYTES:
-        raise HTTPException(413, "File is larger than 5 MB.")
+    if len(data) > settings.max_upload_bytes:
+        raise HTTPException(413, f"File is larger than {settings.max_upload_mb:g} MB.")
     try:
         parsed = parse_document(data, file.filename or "")
     except UnsupportedFormat as exc:
