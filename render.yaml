@@ -1,0 +1,21 @@
+# Render Blueprint for the API. Create it from the Render dashboard: New > Blueprint.
+services:
+  - type: web
+    name: skimulator-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      # Set to the deployed frontend URL, e.g. https://skimulator.vercel.app
+      - key: SKIM_CORS_ORIGINS
+        sync: false
+      - key: SKIM_MAX_UPLOAD_MB
+        value: "5"
+      - key: SKIM_RATE_LIMIT
+        value: "20"
