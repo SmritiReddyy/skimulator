@@ -2,6 +2,7 @@ import { useSectionJump } from "../hooks/useSectionJump";
 import type { AnalysisResult } from "../types";
 import BulletFeedback from "./BulletFeedback";
 import Card from "./Card";
+import CopyReport from "./CopyReport";
 import ExtractedText from "./ExtractedText";
 import IssueList from "./IssueList";
 import KeywordPanel from "./KeywordPanel";
@@ -21,6 +22,10 @@ export default function Results({ result, file }: Props) {
 
   return (
     <>
+      <div className="flex flex-wrap justify-end gap-2">
+        <CopyReport result={result} fileName={file?.name} />
+      </div>
+
       <Summary result={result} />
 
       <Card title="Issues">
