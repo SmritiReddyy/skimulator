@@ -19,10 +19,13 @@ STOPWORDS = set(
     plus preferred required requirements responsibilities qualifications candidate
     hiring looking join help build building like great good best ideal knowledge familiarity
     understanding opportunity company environment based day days part time full
+    own set get make way ways able want need needs skills skill
     """.split()
 )
 
 TOKEN_RE = re.compile(r"[a-zA-Z][a-zA-Z0-9+#./-]*")
+# "we're", "you'll", "team's": drop the suffix so it doesn't become a keyword of its own.
+CONTRACTION_RE = re.compile(r"['\u2019](?:s|re|ll|ve|d|m|t)\b", re.IGNORECASE)
 MIN_PHRASE_COUNT = 2  # a two-word phrase must repeat before we treat it as a keyword
 LIMIT = 25
 MAX_SKILL_WORDS = 3
@@ -95,7 +98,7 @@ def _known_terms() -> frozenset[str]:
 
 def tokenize(text: str) -> list[str]:
     raw: list[str] = []
-    for token in TOKEN_RE.findall(text):
+    for token in TOKEN_RE.findall(CONTRACTION_RE.sub("", text)):
         token = token.lower().rstrip(".")
         # 'JS/TS' is two skills, but 'ci/cd' and 'a/b' are one term.
         if "/" in token and token not in _known_terms():

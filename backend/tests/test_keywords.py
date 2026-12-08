@@ -61,3 +61,11 @@ def test_skills_weigh_double_in_score():
 def test_empty_job_description():
     result = match_keywords("anything", "")
     assert result.matched == [] and result.score == 0
+
+
+def test_contractions_do_not_become_keywords():
+    jd = "We're hiring. You'll own the team's Python services and we’ve shipped Go too."
+    tokens = tokenize(jd)
+    assert not {"re", "ll", "ve", "s"} & set(tokens)
+    assert "python" in top_keywords(jd)
+    assert "own" not in top_keywords(jd)
