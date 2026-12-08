@@ -92,7 +92,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `feat(backend)`: rate limiting on `/api/analyze`
 - [x] `build`: deploy the backend (Render / Fly.io)
 - [x] `build`: deploy the frontend (Vercel / Netlify) with an API base URL
-- [ ] `docs`: live demo link + screenshots in the README
+- [x] `docs`: screenshots and a deployment guide in the README
 
 ### Day 13: Tue Dec 8, export report
 - [ ] `feat(frontend)`: "Copy as Markdown" for the full analysis
