@@ -8,7 +8,9 @@ from fastapi.testclient import TestClient
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
+from app import main
 from app.main import app
+from app.ratelimit import RateLimiter
 
 GOOD_RESUME = """Jane Doe
 jane.doe@example.com | (555) 123-4567 | linkedin.com/in/janedoe
@@ -126,7 +128,9 @@ def make_docx(
 
 
 @pytest.fixture
-def client() -> TestClient:
+def client(monkeypatch) -> TestClient:
+    # The suite makes far more requests than a real client would; tests opt in to a limit.
+    monkeypatch.setattr(main, "limiter", RateLimiter(0))
     return TestClient(app)
 
 

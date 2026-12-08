@@ -1,4 +1,6 @@
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+import math
+
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from .bullets import analyze_bullets
@@ -8,6 +10,7 @@ from .config import settings
 from .keywords import match_keywords
 from .models import AnalysisResult, TextLine
 from .parsers import UnsupportedFormat, parse_document
+from .ratelimit import RateLimiter
 from .sections import detect_contact, detect_sections, section_blocks
 
 app = FastAPI(title="Skimulator", version="0.1.0")
@@ -19,12 +22,27 @@ app.add_middleware(
 )
 
 
+limiter = RateLimiter(settings.rate_limit)
+
+
+def rate_limit(request: Request) -> None:
+    # Behind a proxy, uvicorn's --proxy-headers puts the real client IP here.
+    key = request.client.host if request.client else "unknown"
+    retry_after = limiter.check(key)
+    if retry_after is not None:
+        raise HTTPException(
+            429,
+            "Too many resumes analyzed in the last minute. Try again shortly.",
+            headers={"Retry-After": str(math.ceil(retry_after))},
+        )
+
+
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.post("/api/analyze", response_model=AnalysisResult)
+@app.post("/api/analyze", response_model=AnalysisResult, dependencies=[Depends(rate_limit)])
 async def analyze(
     file: UploadFile = File(...),
     job_description: str = Form(""),

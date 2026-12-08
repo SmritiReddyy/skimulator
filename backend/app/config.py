@@ -11,6 +11,7 @@ DEFAULT_ORIGINS = "http://localhost:5173,http://localhost:8080"
 class Settings:
     cors_origins: list[str]
     max_upload_mb: float
+    rate_limit: int  # analyses per client per minute; 0 disables the limit
 
     @property
     def max_upload_bytes(self) -> int:
@@ -22,11 +23,13 @@ def load_settings(env: Mapping[str, str] = os.environ) -> Settings:
 
     SKIM_CORS_ORIGINS   comma-separated list of allowed origins
     SKIM_MAX_UPLOAD_MB  largest accepted file, in megabytes (default 5)
+    SKIM_RATE_LIMIT     analyses per client IP per minute (default 20, 0 to disable)
     """
     origins = env.get("SKIM_CORS_ORIGINS", DEFAULT_ORIGINS)
     return Settings(
         cors_origins=[o.strip().rstrip("/") for o in origins.split(",") if o.strip()],
         max_upload_mb=float(env.get("SKIM_MAX_UPLOAD_MB", "5")),
+        rate_limit=int(env.get("SKIM_RATE_LIMIT", "20")),
     )
 
 

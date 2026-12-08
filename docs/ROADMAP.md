@@ -89,7 +89,7 @@ Status: `[ ]` todo · `[x]` done
 
 ### Day 12: Mon Dec 7, deploy
 - [x] `feat(backend)`: config via env vars (CORS origins, max upload size)
-- [ ] `feat(backend)`: rate limiting on `/api/analyze`
+- [x] `feat(backend)`: rate limiting on `/api/analyze`
 - [ ] `build`: deploy the backend (Render / Fly.io)
 - [ ] `build`: deploy the frontend (Vercel / Netlify) with an API base URL
 - [ ] `docs`: live demo link + screenshots in the README
