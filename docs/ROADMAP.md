@@ -101,7 +101,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `fix(frontend)`: accessibility pass (focus states, labels, contrast)
 
 ### Day 14: Wed Dec 9, v1.0 release
-- [ ] `docs`: CHANGELOG.md
+- [x] `docs`: CHANGELOG.md
 - [ ] `docs`: CONTRIBUTING.md + issue templates
 - [ ] `docs`: architecture section with a diagram in the README
 - [ ] `chore`: bump to 1.0.0, tag `v1.0.0` and publish a GitHub release
