@@ -19,9 +19,9 @@ describe("KeywordPanel", () => {
   it("lists missing skills before matched ones", () => {
     render(<KeywordPanel keywords={keywords} />);
     const chips = screen.getAllByTitle(/your resume/i).map((c) => c.textContent);
-    expect(chips.slice(0, 3)).toEqual(["kubernetes", "terraform", "python"]);
-    expect(screen.getByText("kubernetes")).toHaveAttribute("title", "Missing from your resume");
-    expect(screen.getByText("python")).toHaveAttribute("title", "Found in your resume");
+    // Screen readers get the status as text, not just the chip colour.
+    expect(chips.slice(0, 3)).toEqual(["kubernetes (missing)", "terraform (missing)", "python (found)"]);
+    expect(screen.getAllByTitle("Missing from your resume")[0]).toHaveTextContent("kubernetes");
   });
 
   it("hides a group with no terms", () => {

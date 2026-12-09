@@ -32,12 +32,14 @@ export default function ExtractedText({
         </p>
       )}
       <div
+        tabIndex={0}
+        aria-label="Extracted text"
         className={`${boxClassName} rounded-xl bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-700 dark:bg-slate-800/60 dark:text-slate-300`}
       >
         {lines.map((line, i) => (
           <div key={i}>
             {i > 0 && line.page !== lines[i - 1].page && (
-              <div className="my-3 border-t border-dashed border-slate-300 pt-1 text-[10px] text-slate-400 uppercase dark:border-slate-700">
+              <div className="my-3 border-t border-dashed border-slate-300 pt-1 text-[10px] text-slate-500 dark:text-slate-400 uppercase dark:border-slate-700">
                 Page {line.page}
               </div>
             )}

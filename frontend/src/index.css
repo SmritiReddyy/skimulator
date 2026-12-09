@@ -15,6 +15,15 @@ body {
   @apply bg-paper text-ink font-sans antialiased dark:bg-slate-950 dark:text-slate-100;
 }
 
+/* A visible focus ring for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: var(--color-indigo-400);
+}
+
 @media print {
   @page {
     margin: 16mm;

@@ -37,6 +37,8 @@ export default function SideBySide({ file, result }: Props) {
         <h4 className="mb-2 text-sm font-semibold text-slate-500 dark:text-slate-400">Your file</h4>
         <div
           ref={left}
+          tabIndex={0}
+          aria-label="Preview of your file"
           onScroll={sync}
           className="h-72 overflow-auto rounded-xl bg-slate-100 p-3 md:h-[32rem] dark:bg-slate-800"
         >

@@ -21,6 +21,8 @@ export default function SectionView({ blocks, active, onSelect }: Props) {
             <button
               key={`${b.name}-${i}`}
               role="tab"
+              id={`section-tab-${i}`}
+              aria-controls="section-panel"
               aria-selected={selected}
               onClick={() => onSelect(b.name)}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium capitalize transition ${
@@ -30,7 +32,9 @@ export default function SectionView({ blocks, active, onSelect }: Props) {
               }`}
             >
               {b.name}
-              <span className={`ml-1.5 text-xs ${selected ? "text-indigo-200" : "text-slate-400"}`}>
+              <span
+                className={`ml-1.5 text-xs ${selected ? "text-indigo-200" : "text-slate-500 dark:text-slate-400"}`}
+              >
                 {b.lines.length}
               </span>
             </button>
@@ -39,10 +43,13 @@ export default function SectionView({ blocks, active, onSelect }: Props) {
       </div>
       <div
         role="tabpanel"
+        id="section-panel"
+        aria-labelledby={`section-tab-${blocks.indexOf(current)}`}
+        tabIndex={0}
         className="max-h-80 overflow-auto rounded-xl bg-slate-50 p-4 text-sm leading-relaxed print:hidden dark:bg-slate-800/60"
       >
         {current.lines.length === 0 ? (
-          <p className="text-slate-400 italic">This heading has no text under it.</p>
+          <p className="text-slate-500 dark:text-slate-400 italic">This heading has no text under it.</p>
         ) : (
           current.lines.map((line, i) => <p key={i}>{line}</p>)
         )}

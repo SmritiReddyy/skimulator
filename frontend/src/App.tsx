@@ -25,18 +25,21 @@ export default function App() {
         <aside className="print:hidden">
           <UploadForm loading={loading} onSubmit={analyze} />
           {error && (
-            <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+            <p
+              role="alert"
+              className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+            >
               {error}
             </p>
           )}
         </aside>
 
-        <main className="min-w-0 space-y-6">
+        <main className="min-w-0 space-y-6" aria-live="polite" aria-busy={loading}>
           {result ? (
             // Keyed by result so the section tab resets for each new upload.
             <Results key={result.extracted_text} result={result} file={file} />
           ) : (
-            <div className="flex h-full min-h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 text-slate-400 dark:border-slate-700">
+            <div className="flex h-full min-h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 text-slate-500 dark:text-slate-400 dark:border-slate-700">
               Results will appear here
             </div>
           )}

@@ -11,6 +11,7 @@ function Chip({ word, found }: { word: string; found: boolean }) {
       title={found ? "Found in your resume" : "Missing from your resume"}
     >
       {word}
+      <span className="sr-only">{found ? " (found)" : " (missing)"}</span>
     </span>
   );
 }
@@ -25,7 +26,7 @@ function Group({ title, terms, matched }: { title: string; terms: string[]; matc
     <div>
       <h4 className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
         {title}{" "}
-        <span className="font-normal text-slate-400">
+        <span className="font-normal text-slate-500 dark:text-slate-400">
           {hits}/{terms.length} found
         </span>
       </h4>
@@ -47,7 +48,7 @@ export default function KeywordPanel({ keywords }: { keywords: KeywordMatch }) {
     <div className="space-y-5">
       <Group title="Skills" terms={all.filter((t) => skills.has(t))} matched={matched} />
       <Group title="Other terms" terms={all.filter((t) => !skills.has(t))} matched={matched} />
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500 dark:text-slate-400">
         Skills count double towards the keyword score. Synonyms like k8s / Kubernetes are matched
         automatically.
       </p>

@@ -49,7 +49,7 @@ export default function IssueList({ issues, sections = [], onJump }: Props) {
             <button
               type="button"
               onClick={() => onJump(issue.section!)}
-              className="mt-2 text-sm font-medium text-accent hover:underline print:hidden"
+              className="mt-2 text-sm font-medium text-accent hover:underline dark:text-indigo-400 print:hidden"
             >
               View {issue.section} section →
             </button>

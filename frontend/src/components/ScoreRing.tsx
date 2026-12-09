@@ -18,8 +18,13 @@ export default function ScoreRing({ score, label, size = 120 }: Props) {
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="-rotate-90">
+      <div
+        className="relative"
+        style={{ width: size, height: size }}
+        role="img"
+        aria-label={`${label}: ${score} out of 100`}
+      >
+        <svg width={size} height={size} className="-rotate-90" aria-hidden>
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -38,11 +43,16 @@ export default function ScoreRing({ score, label, size = 120 }: Props) {
             className={`fill-none stroke-current transition-[stroke-dashoffset] duration-700 ${colorFor(score)}`}
           />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-3xl font-bold tabular-nums">
+        <span
+          aria-hidden
+          className="absolute inset-0 flex items-center justify-center text-3xl font-bold tabular-nums"
+        >
           {score}
         </span>
       </div>
-      <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</span>
+      <span aria-hidden className="text-sm font-medium text-slate-500 dark:text-slate-400">
+        {label}
+      </span>
     </div>
   );
 }

@@ -29,7 +29,13 @@ export default function UploadForm({ loading, onSubmit }: Props) {
         role="button"
         tabIndex={0}
         onClick={() => input.current?.click()}
-        onKeyDown={(e) => e.key === "Enter" && input.current?.click()}
+        aria-label={file ? `Selected file: ${file.name}. Choose a different file` : "Choose a resume file"}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            input.current?.click();
+          }
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -47,6 +53,8 @@ export default function UploadForm({ loading, onSubmit }: Props) {
           type="file"
           accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
           className="hidden"
+          tabIndex={-1}
+          aria-hidden
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
         />
         {file ? (
@@ -63,7 +71,7 @@ export default function UploadForm({ loading, onSubmit }: Props) {
 
       <div>
         <label htmlFor="jd" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-          Job description <span className="font-normal text-slate-400">(optional)</span>
+          Job description <span className="font-normal text-slate-500 dark:text-slate-400">(optional)</span>
         </label>
         <textarea
           id="jd"

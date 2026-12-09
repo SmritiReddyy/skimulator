@@ -98,7 +98,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `feat(frontend)`: "Copy as Markdown" for the full analysis
 - [x] `feat(frontend)`: print-friendly report styling (save as PDF)
 - [x] `feat(frontend)`: dark mode
-- [ ] `fix(frontend)`: accessibility pass (focus states, labels, contrast)
+- [x] `fix(frontend)`: accessibility pass (focus states, labels, contrast)
 
 ### Day 14: Wed Dec 9, v1.0 release
 - [ ] `docs`: CHANGELOG.md
