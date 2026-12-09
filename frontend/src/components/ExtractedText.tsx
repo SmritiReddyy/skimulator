@@ -7,7 +7,11 @@ interface Props {
   boxClassName?: string;
 }
 
-export default function ExtractedText({ lines, fallback, boxClassName = "max-h-96 overflow-auto" }: Props) {
+export default function ExtractedText({
+  lines,
+  fallback,
+  boxClassName = "max-h-96 overflow-auto print:max-h-none print:overflow-visible",
+}: Props) {
   if (lines.length === 0) {
     return (
       <pre className="max-h-96 overflow-auto rounded-xl bg-slate-50 p-4 font-mono text-xs whitespace-pre-wrap text-slate-700">

@@ -11,3 +11,12 @@
 body {
   @apply bg-paper text-ink font-sans antialiased;
 }
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: white;
+  }
+}

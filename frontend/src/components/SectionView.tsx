@@ -14,7 +14,7 @@ export default function SectionView({ blocks, active, onSelect }: Props) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Resume sections" className="mb-4 flex flex-wrap gap-1.5">
+      <div role="tablist" aria-label="Resume sections" className="mb-4 flex flex-wrap gap-1.5 print:hidden">
         {blocks.map((b, i) => {
           const selected = b === current;
           return (
@@ -37,13 +37,24 @@ export default function SectionView({ blocks, active, onSelect }: Props) {
       </div>
       <div
         role="tabpanel"
-        className="max-h-80 overflow-auto rounded-xl bg-slate-50 p-4 text-sm leading-relaxed"
+        className="max-h-80 overflow-auto rounded-xl bg-slate-50 p-4 text-sm leading-relaxed print:hidden"
       >
         {current.lines.length === 0 ? (
           <p className="text-slate-400 italic">This heading has no text under it.</p>
         ) : (
           current.lines.map((line, i) => <p key={i}>{line}</p>)
         )}
+      </div>
+      {/* Printed reports list every section instead of one tab. */}
+      <div className="hidden space-y-3 text-sm print:block">
+        {blocks.map((b, i) => (
+          <div key={`${b.name}-${i}`} className="break-inside-avoid">
+            <h4 className="font-semibold capitalize">{b.name}</h4>
+            {b.lines.map((line, j) => (
+              <p key={j}>{line}</p>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );

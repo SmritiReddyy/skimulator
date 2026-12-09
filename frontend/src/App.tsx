@@ -11,14 +11,14 @@ export default function App() {
         <h1 className="text-3xl font-bold tracking-tight">
           Skim<span className="text-accent">ulator</span>
         </h1>
-        <p className="mt-2 text-slate-600">
+        <p className="mt-2 text-slate-600 print:hidden">
           See your resume the way an applicant tracking system does, so it doesn't get filtered out before a
           recruiter ever reads it.
         </p>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[380px_1fr]">
-        <aside>
+      <div className="grid gap-8 lg:grid-cols-[380px_1fr] print:block">
+        <aside className="print:hidden">
           <UploadForm loading={loading} onSubmit={analyze} />
           {error && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
         </aside>

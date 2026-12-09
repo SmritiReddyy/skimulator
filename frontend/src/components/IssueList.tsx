@@ -29,7 +29,10 @@ export default function IssueList({ issues, sections = [], onJump }: Props) {
   return (
     <ul className="space-y-3">
       {sorted.map((issue) => (
-        <li key={issue.id} className="rounded-xl border border-slate-200 bg-white p-4">
+        <li
+          key={issue.id}
+          className="rounded-xl border border-slate-200 bg-white p-4 print:break-inside-avoid"
+        >
           <div className="flex items-center gap-2">
             <span
               className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STYLES[issue.severity].badge}`}
@@ -43,7 +46,7 @@ export default function IssueList({ issues, sections = [], onJump }: Props) {
             <button
               type="button"
               onClick={() => onJump(issue.section!)}
-              className="mt-2 text-sm font-medium text-accent hover:underline"
+              className="mt-2 text-sm font-medium text-accent hover:underline print:hidden"
             >
               View {issue.section} section →
             </button>

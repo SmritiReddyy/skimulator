@@ -22,8 +22,15 @@ export default function Results({ result, file }: Props) {
 
   return (
     <>
-      <div className="flex flex-wrap justify-end gap-2">
+      <div className="flex flex-wrap justify-end gap-2 print:hidden">
         <CopyReport result={result} fileName={file?.name} />
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        >
+          Save as PDF
+        </button>
       </div>
 
       <Summary result={result} />

@@ -32,8 +32,8 @@ export default function SideBySide({ file, result }: Props) {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <div>
+    <div className="grid gap-4 md:grid-cols-2 print:block">
+      <div className="print:hidden">
         <h4 className="mb-2 text-sm font-semibold text-slate-500">Your file</h4>
         <div
           ref={left}
@@ -47,7 +47,11 @@ export default function SideBySide({ file, result }: Props) {
       </div>
       <div>
         <h4 className="mb-2 text-sm font-semibold text-slate-500">What the ATS reads</h4>
-        <div ref={right} onScroll={sync} className="h-72 overflow-auto md:h-[32rem]">
+        <div
+          ref={right}
+          onScroll={sync}
+          className="h-72 overflow-auto md:h-[32rem] print:h-auto print:overflow-visible"
+        >
           <ExtractedText lines={result.lines} fallback={result.extracted_text} boxClassName="min-h-full" />
         </div>
       </div>
