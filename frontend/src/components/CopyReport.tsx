@@ -19,7 +19,7 @@ export default function CopyReport({ result, fileName }: { result: AnalysisResul
     <button
       type="button"
       onClick={copy}
-      className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+      className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
     >
       {state === "copied" ? "Copied!" : state === "failed" ? "Copy failed" : "Copy as Markdown"}
     </button>

@@ -35,7 +35,8 @@ export default function PdfPreview({ file }: { file: File }) {
           canvas.width = viewport.width;
           canvas.height = viewport.height;
           canvas.setAttribute("aria-label", `Page ${n} of ${doc.numPages}`);
-          canvas.className = "mb-3 w-full rounded-lg border border-slate-200 bg-white shadow-sm";
+          canvas.className =
+            "mb-3 w-full rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900";
           el.appendChild(canvas);
           await page.render({ canvasContext: canvas.getContext("2d")!, viewport }).promise;
           if (n === 1 && !cancelled) setStatus("ready"); // show the first page as soon as it's drawn
@@ -54,13 +55,19 @@ export default function PdfPreview({ file }: { file: File }) {
   return (
     <div>
       {status === "loading" && (
-        <div className="flex h-48 items-center justify-center gap-2 text-sm text-slate-500" role="status">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-accent" />
+        <div
+          className="flex h-48 items-center justify-center gap-2 text-sm text-slate-500 dark:text-slate-400"
+          role="status"
+        >
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-accent dark:border-slate-700" />
           Rendering preview...
         </div>
       )}
       {status === "error" && (
-        <p className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700" role="alert">
+        <p
+          className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+          role="alert"
+        >
           Couldn't render a preview of this PDF. The analysis above is unaffected.
         </p>
       )}

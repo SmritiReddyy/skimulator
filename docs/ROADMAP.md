@@ -97,7 +97,7 @@ Status: `[ ]` todo · `[x]` done
 ### Day 13: Tue Dec 8, export report
 - [x] `feat(frontend)`: "Copy as Markdown" for the full analysis
 - [x] `feat(frontend)`: print-friendly report styling (save as PDF)
-- [ ] `feat(frontend)`: dark mode
+- [x] `feat(frontend)`: dark mode
 - [ ] `fix(frontend)`: accessibility pass (focus states, labels, contrast)
 
 ### Day 14: Wed Dec 9, v1.0 release

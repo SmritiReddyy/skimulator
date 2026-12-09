@@ -5,8 +5,8 @@ function Chip({ word, found }: { word: string; found: boolean }) {
     <span
       className={`rounded-md px-2 py-0.5 font-mono text-xs ${
         found
-          ? "bg-emerald-100 text-emerald-800"
-          : "border border-dashed border-rose-300 bg-rose-50 text-rose-700"
+          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
+          : "border border-dashed border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300"
       }`}
       title={found ? "Found in your resume" : "Missing from your resume"}
     >
@@ -23,7 +23,7 @@ function Group({ title, terms, matched }: { title: string; terms: string[]; matc
 
   return (
     <div>
-      <h4 className="mb-2 text-sm font-semibold text-slate-700">
+      <h4 className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
         {title}{" "}
         <span className="font-normal text-slate-400">
           {hits}/{terms.length} found

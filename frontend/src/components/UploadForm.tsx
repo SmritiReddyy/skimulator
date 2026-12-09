@@ -37,7 +37,9 @@ export default function UploadForm({ loading, onSubmit }: Props) {
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
         className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition ${
-          dragging ? "border-accent bg-indigo-50" : "border-slate-300 bg-white hover:border-slate-400"
+          dragging
+            ? "border-accent bg-indigo-50 dark:bg-indigo-950/40"
+            : "border-slate-300 bg-white hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-500"
         }`}
       >
         <input
@@ -52,7 +54,7 @@ export default function UploadForm({ loading, onSubmit }: Props) {
         ) : (
           <>
             <p className="font-medium">Drop your resume here</p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               PDF or Word (.docx), up to 5 MB. Or click to browse.
             </p>
           </>
@@ -60,7 +62,7 @@ export default function UploadForm({ loading, onSubmit }: Props) {
       </div>
 
       <div>
-        <label htmlFor="jd" className="mb-1.5 block text-sm font-medium text-slate-700">
+        <label htmlFor="jd" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
           Job description <span className="font-normal text-slate-400">(optional)</span>
         </label>
         <textarea
@@ -69,7 +71,7 @@ export default function UploadForm({ loading, onSubmit }: Props) {
           onChange={(e) => setJd(e.target.value)}
           rows={8}
           placeholder="Paste the job posting to see which keywords you're missing."
-          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-indigo-100"
+          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-900 dark:border-slate-700 dark:bg-slate-900"
         />
       </div>
 

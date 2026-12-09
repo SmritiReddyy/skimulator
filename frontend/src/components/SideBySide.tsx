@@ -34,19 +34,21 @@ export default function SideBySide({ file, result }: Props) {
   return (
     <div className="grid gap-4 md:grid-cols-2 print:block">
       <div className="print:hidden">
-        <h4 className="mb-2 text-sm font-semibold text-slate-500">Your file</h4>
+        <h4 className="mb-2 text-sm font-semibold text-slate-500 dark:text-slate-400">Your file</h4>
         <div
           ref={left}
           onScroll={sync}
-          className="h-72 overflow-auto rounded-xl bg-slate-100 p-3 md:h-[32rem]"
+          className="h-72 overflow-auto rounded-xl bg-slate-100 p-3 md:h-[32rem] dark:bg-slate-800"
         >
-          <Suspense fallback={<p className="p-4 text-sm text-slate-500">Loading preview...</p>}>
+          <Suspense
+            fallback={<p className="p-4 text-sm text-slate-500 dark:text-slate-400">Loading preview...</p>}
+          >
             <PdfPreview file={file} />
           </Suspense>
         </div>
       </div>
       <div>
-        <h4 className="mb-2 text-sm font-semibold text-slate-500">What the ATS reads</h4>
+        <h4 className="mb-2 text-sm font-semibold text-slate-500 dark:text-slate-400">What the ATS reads</h4>
         <div
           ref={right}
           onScroll={sync}

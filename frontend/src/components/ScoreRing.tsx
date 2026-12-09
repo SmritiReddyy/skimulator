@@ -25,7 +25,7 @@ export default function ScoreRing({ score, label, size = 120 }: Props) {
             cy={size / 2}
             r={r}
             strokeWidth={stroke}
-            className="fill-none stroke-slate-200"
+            className="fill-none stroke-slate-200 dark:stroke-slate-700"
           />
           <circle
             cx={size / 2}
@@ -42,7 +42,7 @@ export default function ScoreRing({ score, label, size = 120 }: Props) {
           {score}
         </span>
       </div>
-      <span className="text-sm font-medium text-slate-500">{label}</span>
+      <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</span>
     </div>
   );
 }
