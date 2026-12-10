@@ -105,7 +105,7 @@ Status: `[ ]` todo · `[x]` done
 - [x] `docs`: CONTRIBUTING.md + issue templates
 - [x] `docs`: architecture section with a diagram in the README
 - [x] `chore`: bump to 1.0.0 and tag `v1.0.0`
-- [ ] Publish the GitHub release for `v1.0.0`
+- [x] Publish the GitHub release for `v1.0.0`
 
 ---
 
