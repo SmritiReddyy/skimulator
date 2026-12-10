@@ -1,0 +1,22 @@
+name: Feature request
+description: A new check, a UI idea, or anything else
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: For a new ATS check, describe what real parsers get wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Links to ATS documentation, examples, screenshots.

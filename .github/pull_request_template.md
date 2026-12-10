@@ -9,5 +9,5 @@
 ## Checklist
 
 - [ ] `ruff check` and `pytest` pass (backend)
-- [ ] `npm run lint` and `npm run build` pass (frontend)
-- [ ] README / ROADMAP updated if needed
+- [ ] `npm run lint`, `npm test` and `npm run build` pass (frontend)
+- [ ] README / CHANGELOG updated if needed

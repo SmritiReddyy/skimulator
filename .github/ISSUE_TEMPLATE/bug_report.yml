@@ -1,0 +1,33 @@
+name: Bug report
+description: Something parsed wrong, crashed, or looks broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report! Please don't attach a resume with real personal details.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: About the file
+      description: Format (PDF or DOCX), the tool that created it (Word, Google Docs, LaTeX, Canva...) and the layout (one or two columns, tables, icons).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Upload a two-column PDF exported from Canva
+        2. ...
+  - type: input
+    id: env
+    attributes:
+      label: Browser and how you ran it
+      placeholder: Chrome 131, docker compose
