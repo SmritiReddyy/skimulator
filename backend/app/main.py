@@ -13,7 +13,7 @@ from .parsers import UnsupportedFormat, parse_document
 from .ratelimit import RateLimiter
 from .sections import detect_contact, detect_sections, section_blocks
 
-app = FastAPI(title="Skimulator", version="0.1.0")
+app = FastAPI(title="Skimulator", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -39,7 +39,7 @@ def rate_limit(request: Request) -> None:
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok", "version": app.version}
 
 
 @app.post("/api/analyze", response_model=AnalysisResult, dependencies=[Depends(rate_limit)])

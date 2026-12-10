@@ -2,7 +2,7 @@ from .conftest import make_pdf
 
 
 def test_health(client):
-    assert client.get("/api/health").json() == {"status": "ok"}
+    assert client.get("/api/health").json() == {"status": "ok", "version": "1.0.0"}
 
 
 def test_good_resume_scores_high(client, good_pdf):
