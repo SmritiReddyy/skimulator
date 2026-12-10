@@ -34,6 +34,47 @@ A two-column resume, as the parser reads it. Each highlighted line mixes text fr
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS v4    |
 | Testing  | pytest (generated PDF and DOCX fixtures), Vitest + React Testing Library |
 
+## How it works
+
+```mermaid
+flowchart LR
+    U[Browser] -->|PDF or DOCX + job description| API["FastAPI<br/>/api/analyze"]
+    API --> P{Format}
+    P -->|PDF| PDF["pdfplumber<br/>words with coordinates"]
+    P -->|DOCX| DOCX["python-docx<br/>paragraphs, tables, headers"]
+    PDF --> RO["Reading order<br/>column gutter detection"]
+    PDF --> Z[Header / footer zones]
+    RO --> R[ParsedResume]
+    Z --> R
+    DOCX --> R
+    R --> S[Sections and contact]
+    R --> C["Checks<br/>@check registry"]
+    R --> B[Bullet feedback]
+    R --> K["Keyword match<br/>skills + synonyms"]
+    S --> C
+    C --> SC[Score 0–100]
+    SC --> J[JSON result]
+    B --> J
+    K --> J
+    J --> UI["React UI<br/>issues, sections, side-by-side preview"]
+```
+
+1. **Parse.** `app/parsers` picks a parser from the file's bytes (not its extension). Both produce
+   the same `ParsedResume`: ordered lines, page count, fonts, and layout signals such as tables,
+   images and columns.
+2. **Read like an ATS.** For PDFs, `reading_order.py` finds a column gutter (a left edge that many
+   rows resume at after a gap) and marks rows where a left-to-right read would merge two
+   columns. Lines near the top and bottom of each page, or repeated on every page, are tagged
+   as header and footer.
+3. **Check.** Each rule in `checks.py` is a small registered function that returns zero or more
+   issues. Severity sets the score penalty: critical 30, warning 10, tip 2.
+4. **Match.** `keywords.py` tokenizes the job description, folds synonyms, finds known skills
+   (longest match first) and repeated phrases, then scores coverage with skills counting double.
+5. **Show.** The frontend renders the result next to a pdf.js preview of the original, so you
+   can see exactly where the extracted text diverges from what you designed.
+
+Nothing is written to disk: uploads are read into memory, analyzed and discarded.
+
 ## Quick start with Docker
 
 ```bash
